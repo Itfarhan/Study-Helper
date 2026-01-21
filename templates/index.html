@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>AI Study Assistant</h2>
+    <p class="subtitle">
+        AI-powered tool to explain topics, summarize content & generate MCQs
+    </p>
+
+    <form method="POST">
+        <textarea name="question" rows="6"
+        placeholder="Enter your topic, question, or concept here..." required></textarea>
+
+        <div class="buttons">
+            <button class="explain" type="submit" name="mode" value="explain">
+                Explain
+            </button>
+            <button class="summary" type="submit" name="mode" value="summary">
+                Summary
+            </button>
+            <button class="mcqs" type="submit" name="mode" value="mcqs">
+                MCQs
+            </button>
+        </div>
+    </form>
+
+    {% if answer %}
+    <div class="output">
+        <strong>AI Response:</strong><br><br>
+        {{ answer }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
